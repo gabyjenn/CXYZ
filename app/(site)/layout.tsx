@@ -3,6 +3,7 @@ import './globals.css'
 import { sanityFetch } from '@/sanity/client'
 import { PROJECTS_QUERY, SETTINGS_QUERY } from '@/sanity/queries'
 import type { Project, Settings } from '@/sanity/types'
+import Script from 'next/script'
 import { ProjectProvider } from '@/components/ProjectContext'
 import { PictureWorld } from '@/components/PictureWorld'
 import { LetterHover } from '@/components/LetterHover'
@@ -27,6 +28,18 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <LetterHover />
         <Intro />
       </ProjectProvider>
+      {/* Google Analytics — only when the Measurement ID is set (Netlify → Environment variables) */}
+      {process.env.NEXT_PUBLIC_GA_ID && (
+        <>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} strategy="afterInteractive" />
+          <Script id="ga" strategy="afterInteractive">
+            {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');`}
+          </Script>
+        </>
+      )}
     </div>
   )
 }

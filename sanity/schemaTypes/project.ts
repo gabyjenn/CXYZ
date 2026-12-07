@@ -10,6 +10,13 @@ export const project = defineType({
   ],
   fieldsets: [{ name: 'world', title: 'Picture World', options: { collapsible: true, collapsed: true, columns: 2 } }],
   fields: [
+    defineField({
+      name: 'hidden',
+      title: 'Hide from website',
+      type: 'boolean',
+      description: 'Keep this project private: it won’t appear anywhere on the site until this is turned off.',
+      initialValue: false,
+    }),
     defineField({ name: 'title', type: 'string', validation: (r) => r.required() }),
     defineField({
       name: 'titleZh',

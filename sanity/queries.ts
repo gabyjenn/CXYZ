@@ -15,7 +15,7 @@ const media = /* groq */ `
 `
 
 export const PROJECTS_QUERY = defineQuery(`
-  *[_type == "project" && defined(slug.current)] | order(coalesce(order, 9999) asc, year desc) {
+  *[_type == "project" && defined(slug.current)] && hidden != true] | order(coalesce(order, 9999) asc, year desc) {
     _id,
     title,
     titleZh,
